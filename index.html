@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026년 디지털혁신 사업계획 현황 | 행정안전부</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #0056b3;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --text-color: #333333;
+            --text-sub: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        /* 집계표 스타일 */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .summary-table th, .summary-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .summary-table th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .summary-table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .summary-table tr.total-row {
+            background-color: #eef4ff;
+            font-weight: bold;
+        }
+
+        /* 검색 컨트롤 */
+        .search-container {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .result-count {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* 사업 카드 그리드 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-no {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: bold;
+        }
+
+        .badge {
+            background-color: #e6f0ff;
+            color: var(--secondary-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .card-info {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            border-top: 1px solid #f0f0f0;
+            padding-top: 12px;
+        }
+
+        .card-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .card-info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .budget {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #d9534f;
+        }
+
+        .no-result {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-sub);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>2026년 디지털혁신 사업계획 현황</h1>
+        <p>행정안전부 기획조정실 디지털혁신 사업 통합 관리 시스템</p>
+    </header>
+
+    <!-- 분야별 집계표 Section -->
+    <section>
+        <h2>📊 분야별 사업 및 예산 현황</h2>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>분야</th>
+                    <th>사업 건수</th>
+                    <th>총 예산 (백만원)</th>
+                    <th>비중 (%)</th>
+                </tr>
+            </thead>
+            <tbody id="summaryTableBody">
+                <!-- JS에서 동적 생성 -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 사업 카드 및 검색 Section -->
+    <section>
+        <h2>🔍 사업 목록 검색</h2>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="사업명 또는 분야 검색 (예: 전자정부, 정보보안, 데이터...)">
+            <div class="result-count" id="resultCount">결과 0건</div>
+        </div>
+        <div class="card-grid" id="cardGrid">
+            <!-- JS에서 동적 생성 -->
+        </div>
+    </section>
+</div>
+
+<script>
+// 사업계획데이터.json
+const rawData = [
+  {"사업번호": "D26-001", "사업명": "전자정부 모바일 통합 플랫폼 구축", "분야": "디지털전환", "예산_백만원": 4500, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-002", "사업명": "국민비서 알림서비스 확대", "분야": "디지털전환", "예산_백만원": 1800, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-003", "사업명": "AI 민원상담 챗봇 고도화", "분야": "디지털전환", "예산_백만원": 2300, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-004", "사업명": "공공 클라우드 전환 가속화", "분야": "디지털전환", "예산_백만원": 6700, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-005", "사업명": "지방행정 디지털 협업 플랫폼", "분야": "디지털전환", "예산_백만원": 3200, "주관기관": "지방자치인재개발원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-006", "사업명": "디지털 정부 표준 가이드 보급", "분야": "디지털전환", "예산_백만원": 1100, "주관기관": "한국지능정보사회진흥원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-007", "사업명": "스마트 시청 통합 운영", "분야": "디지털전환", "예산_백만원": 2800, "주관기관": "각 지자체", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-008", "사업명": "디지털 신분증 확산", "분야": "디지털전환", "예산_백만원": 3900, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-009", "사업명": "공무원 디지털 협업 도구 확대", "분야": "디지털전환", "예산_백만원": 1600, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-010", "사업명": "주민서비스 챗봇 통합", "분야": "디지털전환", "예산_백만원": 2100, "주관기관": "지자체", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-011", "사업명": "디지털 행정 표준 데이터 모델", "분야": "디지털전환", "예산_백만원": 1400, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-012", "사업명": "정부24 차세대 서비스 개편", "분야": "디지털전환", "예산_백만원": 5200, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-013", "사업명": "정부 통합 사이버 보안 관제센터 운영", "분야": "정보보안", "예산_백만원": 3800, "주관기관": "국가정보자원관리원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-014", "사업명": "주요 정보시스템 제로트러스트 도입", "분야": "정보보안", "예산_백만원": 2900, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-015", "사업명": "악성코드 대응 자동화 체계", "분야": "정보보안", "예산_백만원": 1700, "주관기관": "한국인터넷진흥원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-016", "사업명": "개인정보 영향평가 의무화 확산", "분야": "정보보안", "예산_백만원": 950, "주관기관": "개인정보보호위원회", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-017", "사업명": "국가 인증 보안 인프라 고도화", "분야": "정보보안", "예산_백만원": 4100, "주관기관": "국가정보원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-018", "사업명": "국가행정망 망분리 재설계", "분야": "정보보안", "예산_백만원": 5500, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-019", "사업명": "DDoS 대응 회선 증설", "분야": "정보보안", "예산_백만원": 1300, "주관기관": "한국인터넷진흥원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-020", "사업명": "보안관제 인력 양성", "분야": "정보보안", "예산_백만원": 800, "주관기관": "한국정보보호산업협회", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-021", "사업명": "공공데이터 개방 품질 관리", "분야": "데이터", "예산_백만원": 1500, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-022", "사업명": "데이터 댐 지속 확장 사업", "분야": "데이터", "예산_백만원": 4700, "주관기관": "과학기술정보통신부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-023", "사업명": "공공 마이데이터 활용 확대", "분야": "데이터", "예산_백만원": 2200, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-024", "사업명": "AI 학습용 데이터 구축", "분야": "데이터", "예산_백만원": 6300, "주관기관": "지능정보사회진흥원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-025", "사업명": "데이터 표준화·메타데이터 관리", "분야": "데이터", "예산_백만원": 1800, "주관기관": "통계청", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-026", "사업명": "범부처 데이터 통합 분석 플랫폼", "분야": "데이터", "예산_백만원": 3500, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-027", "사업명": "도시데이터 시각화 대시보드", "분야": "데이터", "예산_백만원": 1200, "주관기관": "지자체", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-028", "사업명": "디지털 격차 해소 교육 프로그램", "분야": "기타", "예산_백만원": 1100, "주관기관": "한국지능정보사회진흥원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-029", "사업명": "국민 디지털 역량 진단 도구 운영", "분야": "기타", "예산_백만원": 700, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-030", "사업명": "디지털 정부 국제 협력 사업", "분야": "기타", "예산_백만원": 1900, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-031", "사업명": "지방 공무원 AI 역량 강화", "분야": "기타", "예산_백만원": 1400, "주관기관": "지방자치인재개발원", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-032", "사업명": "디지털 윤리 가이드라인 보급", "분야": "기타", "예산_백만원": 600, "주관기관": "방송통신위원회", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-033", "사업명": "스마트워크 공간 조성", "분야": "기타", "예산_백만원": 2500, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-034", "사업명": "디지털혁신 우수사례 확산", "분야": "기타", "예산_백만원": 800, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"},
+  {"사업번호": "D26-035", "사업명": "국민 참여형 디지털 혁신 공모전", "분야": "기타", "예산_백만원": 500, "주관기관": "행정안전부", "기간": "2026-01 ~ 2026-12"}
+];
+
+// 초기화 실행
+document.addEventListener('DOMContentLoaded', () => {
+    generateSummaryTable(rawData);
+    renderCards(rawData);
+
+    // 검색 이벤트 리스너
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        const keyword = e.target.value.trim().toLowerCase();
+        const filteredData = rawData.filter(item => 
+            item.사업명.toLowerCase().includes(keyword) || 
+            item.분야.toLowerCase().includes(keyword)
+        );
+        renderCards(filteredData);
+    });
+});
+
+// 분야별 집계표 생성 함수
+function generateSummaryTable(data) {
+    const summary = {};
+    let totalBudget = 0;
+    let totalCount = data.length;
+
+    data.forEach(item => {
+        const category = item.분야;
+        const budget = item.예산_백만원;
+        
+        totalBudget += budget;
+
+        if (!summary[category]) {
+            summary[category] = { count: 0, budget: 0 };
+        }
+        summary[category].count += 1;
+        summary[category].budget += budget;
+    });
+
+    const tbody = document.getElementById('summaryTableBody');
+    tbody.innerHTML = '';
+
+    Object.keys(summary).forEach(cat => {
+        const count = summary[cat].count;
+        const budget = summary[cat].budget;
+        const ratio = ((budget / totalBudget) * 100).toFixed(1);
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><strong>${cat}</strong></td>
+            <td>${count}건</td>
+            <td>${budget.toLocaleString()} 백만원</td>
+            <td>${ratio}%</td>
+        `;
+        tbody.appendChild(row);
+    });
+
+    // 합계 행 추가
+    const totalRow = document.createElement('tr');
+    totalRow.className = 'total-row';
+    totalRow.innerHTML = `
+        <td>합계</td>
+        <td>${totalCount}건</td>
+        <td>${totalBudget.toLocaleString()} 백만원</td>
+        <td>100.0%</td>
+    `;
+    tbody.appendChild(totalRow);
+}
+
+// 사업 카드 출력 함수
+function renderCards(data) {
+    const cardGrid = document.getElementById('cardGrid');
+    const resultCount = document.getElementById('resultCount');
+
+    resultCount.textContent = `결과 ${data.length}건`;
+    cardGrid.innerHTML = '';
+
+    if (data.length === 0) {
+        cardGrid.innerHTML = `<div class="no-result">검색 조건에 일치하는 사업이 없습니다.</div>`;
+        return;
+    }
+
+    data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div>
+                <div class="card-header">
+                    <span class="card-no">${item.사업번호}</span>
+                    <span class="badge">${item.분야}</span>
+                </div>
+                <div class="card-title">${item.사업명}</div>
+            </div>
+            <div class="card-info">
+                <div class="card-info-row">
+                    <span>주관기관</span>
+                    <span>${item.주관기관}</span>
+                </div>
+                <div class="card-info-row">
+                    <span>사업기간</span>
+                    <span>${item.기간}</span>
+                </div>
+                <div class="card-info-row" style="margin-top: 8px;">
+                    <span>예산</span>
+                    <span class="budget">${item.예산_백만원.toLocaleString()} 백만원</span>
+                </div>
+            </div>
+        `;
+        cardGrid.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>
